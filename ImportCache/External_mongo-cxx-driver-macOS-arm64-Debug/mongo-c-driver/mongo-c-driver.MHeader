@@ -25,51 +25,19 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 	Target.BaseName "mongo-c-driver_mongo_c_driver_examples"
 	Target.BaseFileName "mongo_c_driver_examples"
 }
-%Target "Com_mongo-c-driver_mlib-ckdint-test"
-{
-	Compile
-	{
-		!!Compile.Type "C++"
-		SearchPath += [
-			`@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/common/src`->MakeAbsolute()
-		]
-		PreprocessorDefines += [
-			"_BSD_SOURCE",
-			"_DARWIN_C_SOURCE",
-			"_DEFAULT_SOURCE",
-			"_MLIB_BUILD_CONFIG=Debug",
-			"_XOPEN_SOURCE=700"
-		]
-	}
-	Property.MalterlibTargetNameType "Normal"
-	Compile.AllowNonExisting true
-	Target.Group "External/mongo-c-driver"
-	{
-		!!Target.Group undefined
-	}
-	Target.Type "ConsoleExecutable"
-	Target.BaseName "mongo-c-driver_mlib-ckdint-test"
-	Target.BaseFileName "mlib-ckdint-test"
-	%Group "mongo-c-driver"
-	{
-		%File `@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/common/src/mlib/ckdint.test.cpp`
-		{
-			Compile.Type "C++"
-		}
-	}
-}
 %Target "Lib_libbson_bson_static"
 {
+	Target.CLanguage "C99"
 	Compile
 	{
 		!!Compile.Type "C"
 		SearchPath += [
 			`@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libbson/src`->MakeAbsolute(),
 			`@('..'->MakeAbsolute())/mongo-c-driver/src/libbson/src`->MakeAbsolute(),
-			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver`->MakeAbsolute(),
+			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver/mongo-c-driver/src/libbson/src`->MakeAbsolute(),
 			`@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/common/src`->MakeAbsolute(),
 			`@('..'->MakeAbsolute())/mongo-c-driver/src/common/src`->MakeAbsolute(),
-			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver`->MakeAbsolute()
+			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver/mongo-c-driver/src/common/src`->MakeAbsolute()
 		]
 		PreprocessorDefines += [
 			"BSON_COMPILATION",
@@ -82,6 +50,7 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 			"_MLIB_BUILD_CONFIG=Debug",
 			"_XOPEN_SOURCE=700"
 		]
+		CLanguage "C99"
 	}
 	Property.MalterlibTargetNameType "Normal"
 	Compile.AllowNonExisting true
@@ -91,7 +60,8 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 	}
 	Target.Type "StaticLibrary"
 	Target.BaseName "libbson_bson_static"
-	Target.BaseFileName "bson_static"
+	Target.FileExtension ".a"
+	Target.BaseFileName "libbson2"
 	%Group "mongo-c-driver"
 	{
 		%Group "src"
@@ -228,10 +198,6 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 						{
 							Compile.Disabled true
 						}
-						%File `@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libbson/src/bson/bson-private.h`
-						{
-							Compile.Disabled true
-						}
 						%File `@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libbson/src/bson/bson-reader.c`
 						{
 							Compile.Type "C"
@@ -312,6 +278,10 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 						{
 							Compile.Disabled true
 						}
+						%File `@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libbson/src/bson/bson_t-private.h`
+						{
+							Compile.Disabled true
+						}
 						%File `@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libbson/src/bson/bson_t.h`
 						{
 							Compile.Disabled true
@@ -367,6 +337,7 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 }
 %Target "Lib_libmongoc_utf8proc_obj"
 {
+	Target.CLanguage "C99"
 	Compile
 	{
 		!!Compile.Type "C"
@@ -381,6 +352,7 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 			"_MLIB_BUILD_CONFIG=Debug",
 			"_XOPEN_SOURCE=700"
 		]
+		CLanguage "C99"
 	}
 	Property.MalterlibTargetNameType "Normal"
 	Compile.AllowNonExisting true
@@ -394,7 +366,7 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 	Target.ObjectLibrary true
 	%Group "mongo-c-driver"
 	{
-		%File `@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/utf8proc-2.8.0/utf8proc.c`
+		%File `@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/utf8proc-2.11.3/utf8proc.c`
 		{
 			Compile.Type "C"
 		}
@@ -402,6 +374,7 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 }
 %Target "Lib_libmongoc_mcd_rpc"
 {
+	Target.CLanguage "C99"
 	Compile
 	{
 		!!Compile.Type "C"
@@ -409,10 +382,10 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 			`@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libmongoc/src`->MakeAbsolute(),
 			`@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libbson/src`->MakeAbsolute(),
 			`@('..'->MakeAbsolute())/mongo-c-driver/src/libbson/src`->MakeAbsolute(),
-			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver`->MakeAbsolute(),
+			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver/mongo-c-driver/src/libbson/src`->MakeAbsolute(),
 			`@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/common/src`->MakeAbsolute(),
 			`@('..'->MakeAbsolute())/mongo-c-driver/src/common/src`->MakeAbsolute(),
-			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver`->MakeAbsolute()
+			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver/mongo-c-driver/src/common/src`->MakeAbsolute()
 		]
 		PreprocessorDefines += [
 			"BSON_STATIC",
@@ -424,6 +397,7 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 			"_MLIB_BUILD_CONFIG=Debug",
 			"_XOPEN_SOURCE=700"
 		]
+		CLanguage "C99"
 	}
 	Property.MalterlibTargetNameType "Normal"
 	Compile.AllowNonExisting true
@@ -433,7 +407,8 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 	}
 	Target.Type "StaticLibrary"
 	Target.BaseName "libmongoc_mcd_rpc"
-	Target.BaseFileName "mcd_rpc"
+	Target.FileExtension ".a"
+	Target.BaseFileName "libmcd-rpc"
 	%Group "mongo-c-driver"
 	{
 		%File `@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libmongoc/src/mongoc/mcd-rpc.c`
@@ -443,31 +418,35 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 	}
 	%Dependency "Lib_libbson_bson_static"
 	{
+		Dependency.CompileAfterGenerated true
 		Dependency.Indirect true
 		Dependency.IndirectOrdered true
 	}
 }
 %Target "Lib_libmongoc_mongoc_static"
 {
+	Target.CLanguage "C99"
 	Compile
 	{
 		!!Compile.Type "C"
 		SearchPath += [
 			`@('../../../../..'->MakeAbsolute())/External/zlib`->MakeAbsolute(),
-			`@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/utf8proc-2.8.0`->MakeAbsolute(),
 			`@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/uthash`->MakeAbsolute(),
 			`@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/kms-message/src`->MakeAbsolute(),
 			`@('..'->MakeAbsolute())/mongo-c-driver/src/libmongoc/src`->MakeAbsolute(),
-			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver`->MakeAbsolute(),
+			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver/mongo-c-driver/src/libmongoc/src`->MakeAbsolute(),
 			`@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libmongoc/src`->MakeAbsolute(),
 			`@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/common/src`->MakeAbsolute(),
 			`@('..'->MakeAbsolute())/mongo-c-driver/src`->MakeAbsolute(),
-			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver`->MakeAbsolute(),
+			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver/mongo-c-driver/src`->MakeAbsolute(),
 			`@('..'->MakeAbsolute())/mongo-c-driver/src/common/src`->MakeAbsolute(),
-			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver`->MakeAbsolute(),
+			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver/mongo-c-driver/src/common/src`->MakeAbsolute(),
 			`@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libbson/src`->MakeAbsolute(),
 			`@('..'->MakeAbsolute())/mongo-c-driver/src/libbson/src`->MakeAbsolute(),
-			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver`->MakeAbsolute()
+			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver/mongo-c-driver/src/libbson/src`->MakeAbsolute()
+		]
+		SystemSearchPath += [
+			`@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/utf8proc-2.11.3`->MakeAbsolute()
 		]
 		PreprocessorDefines += [
 			"BSON_STATIC",
@@ -487,6 +466,7 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 			"_MLIB_BUILD_CONFIG=Debug",
 			"_XOPEN_SOURCE=700"
 		]
+		CLanguage "C99"
 	}
 	Property.MalterlibTargetNameType "Normal"
 	Compile.AllowNonExisting true
@@ -496,7 +476,8 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 	}
 	Target.Type "StaticLibrary"
 	Target.BaseName "libmongoc_mongoc_static"
-	Target.BaseFileName "mongoc_static"
+	Target.FileExtension ".a"
+	Target.BaseFileName "libmongoc2"
 	%Group "mongo-c-driver"
 	{
 		%Group "src"
@@ -571,6 +552,10 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 						{
 							Compile.Type "C"
 						}
+						%File `@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libmongoc/src/mongoc/mongoc-cluster-oidc.c`
+						{
+							Compile.Type "C"
+						}
 						%File `@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libmongoc/src/mongoc/mongoc-cluster-sasl.c`
 						{
 							Compile.Type "C"
@@ -607,23 +592,7 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 						{
 							Compile.Type "C"
 						}
-						%File `@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libmongoc/src/mongoc/mongoc-cursor-cmd-deprecated.c`
-						{
-							Compile.Type "C"
-						}
 						%File `@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libmongoc/src/mongoc/mongoc-cursor-find.c`
-						{
-							Compile.Type "C"
-						}
-						%File `@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libmongoc/src/mongoc/mongoc-cursor-find-cmd.c`
-						{
-							Compile.Type "C"
-						}
-						%File `@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libmongoc/src/mongoc/mongoc-cursor-find-opquery.c`
-						{
-							Compile.Type "C"
-						}
-						%File `@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libmongoc/src/mongoc/mongoc-cursor-legacy.c`
 						{
 							Compile.Type "C"
 						}
@@ -695,6 +664,10 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 						{
 							Compile.Type "C"
 						}
+						%File `@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libmongoc/src/mongoc/mongoc-jitter-source.c`
+						{
+							Compile.Type "C"
+						}
 						%File `@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libmongoc/src/mongoc/mongoc-list.c`
 						{
 							Compile.Type "C"
@@ -716,6 +689,10 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 							Compile.Type "C"
 						}
 						%File `@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libmongoc/src/mongoc/mongoc-cmd.c`
+						{
+							Compile.Type "C"
+						}
+						%File `@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libmongoc/src/mongoc/mongoc-oidc-cache.c`
 						{
 							Compile.Type "C"
 						}
@@ -756,6 +733,14 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 							Compile.Type "C"
 						}
 						%File `@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libmongoc/src/mongoc/mongoc-rpc.c`
+						{
+							Compile.Type "C"
+						}
+						%File `@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libmongoc/src/mongoc/mongoc-retryable-cmd.c`
+						{
+							Compile.Type "C"
+						}
+						%File `@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libmongoc/src/mongoc/mongoc-retry-backoff-generator.c`
 						{
 							Compile.Type "C"
 						}
@@ -1306,11 +1291,13 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 	}
 	%Dependency "Lib_libbson_bson_static"
 	{
+		Dependency.CompileAfterGenerated true
 		Dependency.Indirect true
 		Dependency.IndirectOrdered true
 	}
 	%Dependency "Lib_libmongoc_utf8proc_obj"
 	{
+		Dependency.CompileAfterGenerated true
 		Dependency.Indirect true
 		Dependency.IndirectOrdered true
 	}
@@ -1322,16 +1309,16 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 		!!Compile.Type "C++"
 		SearchPath += [
 			`@('..'->MakeAbsolute())/mongo-c-driver/src/libmongoc/src`->MakeAbsolute(),
-			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver`->MakeAbsolute(),
+			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver/mongo-c-driver/src/libmongoc/src`->MakeAbsolute(),
 			`@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libmongoc/src`->MakeAbsolute(),
 			`@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/common/src`->MakeAbsolute(),
 			`@('..'->MakeAbsolute())/mongo-c-driver/src`->MakeAbsolute(),
-			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver`->MakeAbsolute(),
+			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver/mongo-c-driver/src`->MakeAbsolute(),
 			`@('..'->MakeAbsolute())/mongo-c-driver/src/common/src`->MakeAbsolute(),
-			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver`->MakeAbsolute(),
+			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver/mongo-c-driver/src/common/src`->MakeAbsolute(),
 			`@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libbson/src`->MakeAbsolute(),
 			`@('..'->MakeAbsolute())/mongo-c-driver/src/libbson/src`->MakeAbsolute(),
-			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver`->MakeAbsolute()
+			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver/mongo-c-driver/src/libbson/src`->MakeAbsolute()
 		]
 		PreprocessorDefines += [
 			"BSON_STATIC",
@@ -1362,32 +1349,33 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 	}
 	%Dependency "Lib_libbson_bson_static"
 	{
-		Dependency.Indirect true
-		Dependency.IndirectOrdered true
+		Dependency.Link false
+		Dependency.Stage "Compile"
 	}
 	%Dependency "Lib_libmongoc_mongoc_static"
 	{
-		Dependency.Indirect true
-		Dependency.IndirectOrdered true
+		Dependency.Link false
+		Dependency.Stage "Compile"
 	}
 }
 %Target "Com_mongo-c-driver_public-header-warnings"
 {
+	Target.CLanguage "C99"
 	Compile
 	{
 		!!Compile.Type "C"
 		SearchPath += [
 			`@('..'->MakeAbsolute())/mongo-c-driver/src/libmongoc/src`->MakeAbsolute(),
-			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver`->MakeAbsolute(),
+			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver/mongo-c-driver/src/libmongoc/src`->MakeAbsolute(),
 			`@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libmongoc/src`->MakeAbsolute(),
 			`@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/common/src`->MakeAbsolute(),
 			`@('..'->MakeAbsolute())/mongo-c-driver/src`->MakeAbsolute(),
-			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver`->MakeAbsolute(),
+			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver/mongo-c-driver/src`->MakeAbsolute(),
 			`@('..'->MakeAbsolute())/mongo-c-driver/src/common/src`->MakeAbsolute(),
-			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver`->MakeAbsolute(),
+			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver/mongo-c-driver/src/common/src`->MakeAbsolute(),
 			`@('../../../../../External/mongo-cxx-driver'->MakeAbsolute())/mongo-c-driver/src/libbson/src`->MakeAbsolute(),
 			`@('..'->MakeAbsolute())/mongo-c-driver/src/libbson/src`->MakeAbsolute(),
-			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver`->MakeAbsolute()
+			`@(CMakeIntermediateDirectory)/External_mongo-cxx-driver/mongo-c-driver/src/libbson/src`->MakeAbsolute()
 		]
 		PreprocessorDefines += [
 			"BSON_STATIC",
@@ -1398,6 +1386,7 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 			"_MLIB_BUILD_CONFIG=Debug",
 			"_XOPEN_SOURCE=700"
 		]
+		CLanguage "C99"
 	}
 	Property.MalterlibTargetNameType "Normal"
 	Compile.AllowNonExisting true
@@ -1407,6 +1396,7 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 	}
 	Target.Type "ConsoleExecutable"
 	Target.BaseName "mongo-c-driver_public-header-warnings"
+	Target.FileExtension ""
 	Target.BaseFileName "public-header-warnings"
 	%Group "mongo-c-driver"
 	{
@@ -1416,5 +1406,11 @@ Property.CMakeOutputPath_mongo\-c\-driver: string = `@('..'->MakeAbsolute())`->M
 		}
 	}
 	%Dependency "Lib_libbson_bson_static"
+	{
+		Dependency.CompileAfterGenerated true
+	}
 	%Dependency "Lib_libmongoc_mongoc_static"
+	{
+		Dependency.CompileAfterGenerated true
+	}
 }
