@@ -50,8 +50,16 @@ Property
 {
 	Import.CMake_FullRebuildVersion `@(Import.CMake_FullRebuildVersion).1`
 
+	// The import sets BUILD_VERSION because it cannot use Git tags. Check it against the first changelog release heading.
+	Property
+	{
+		MalterlibMongoCxxVersion: string = "4.6.2"
+		MalterlibMongoCxxChangelogVersion: string =
+		ReadFile("../../External/mongo-cxx-driver/CHANGELOG.md"->MakeAbsolute())->FindGetLine("## *")->RemovePrefix("## ")->Trim()
+	}
+
 	Import.CMake_Variables =+ [
-		"BUILD_VERSION=2.1.2"
+		`BUILD_VERSION=@((MalterlibMongoCxxChangelogVersion == MalterlibMongoCxxVersion) ? MalterlibMongoCxxVersion : Error(`MalterlibMongoCxxVersion @(MalterlibMongoCxxVersion) is not the version of External/mongo-cxx-driver, @(MalterlibMongoCxxChangelogVersion)`))`
 		, "CMAKE_BUILD_WITH_INSTALL_RPATH=ON"
 		, "ENABLE_APPLE_FRAMEWORK=OFF"
 		, "MONGOC_ENABLE_EXECUTABLES=OFF"
