@@ -57,7 +57,13 @@ namespace NMib::NMongo
 			CActorSubscription m_ChangesSubscription;
 		};
 
-		CInternal(CMongoCertificateDeployActor *_pThis, TCActor<CActorDistributionManager> const &_DistributionManager, TCActor<CDistributedActorTrustManager> const &_TrustManager);
+		CInternal
+			(
+				DMibOwnActor CMongoCertificateDeployActor *_pThis
+				, TCActor<CActorDistributionManager> const &_DistributionManager
+				, TCActor<CDistributedActorTrustManager> const &_TrustManager
+			)
+		;
 
 		TCFuture<void> f_SecretsManagerAddedWithRetry(TCDistributedActor<CSecretsManager> _SecretsManager, CTrustedActorInfo _Info);
 		TCFuture<void> f_SecretsManagerAdded(TCDistributedActor<CSecretsManager> _SecretsManager, CTrustedActorInfo _Info);
@@ -73,7 +79,7 @@ namespace NMib::NMongo
 		TCFuture<void> f_UserUpdate_UpdateFiles(CUserKey _UserKey, CCertificateFilesSettings _FileSettings);
 		TCFuture<void> f_UserUpdate(CUserKey _UserKey);
 
-		CMongoCertificateDeployActor *m_pThis;
+		DMibOwnActor CMongoCertificateDeployActor *m_pThis;
 		TCActor<CActorDistributionManager> m_DistributionManager;
 		TCActor<CDistributedActorTrustManager> m_TrustManager;
 		TCTrustedActorSubscription<CSecretsManager> m_SecretsManagerSubscription;
