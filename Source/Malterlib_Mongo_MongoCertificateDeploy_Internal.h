@@ -41,9 +41,9 @@ namespace NMib::NMongo
 
 		struct CUser
 		{
-			CUserKey const &f_GetKey() const;
+			DMibReturnsPart() CUserKey const &f_GetKey() const;
 
-			CUserStatus const *f_GetCurrentStatus() const;
+			DMibReturnsPart() CUserStatus const *f_GetCurrentStatus() const;
 			CStr f_GetSecretFolder() const;
 
 			CUserSettings m_Settings;
