@@ -30,7 +30,7 @@ namespace NMib::NMongo::NMongoCertificateManager
 		Properties.f_SetSecret(Secrets);
 		Properties.f_SetSemanticID(CStrSecure::CFormat(CStr(mcp_pAuthoritySemanticPrefix) + "{}") << _Name);
 		Properties.f_SetMetadata("Serial", _Serial);
-		Properties.f_SetMetadata("KeyType", fsp_PublicKeySettingToStr(_PublicKeySetting));
+		Properties.f_SetMetadata("KeyType", fg_PublicKeySettingToString(_PublicKeySetting));
 		Properties.f_SetTags(TCSet<CStrSecure>{"Private"});
 
 		Properties.m_Created = _Created;
@@ -57,7 +57,7 @@ namespace NMib::NMongo::NMongoCertificateManager
 		if (auto *pRSASize = _Params.f_GetMember("RSASize", EJsonType_Integer))
 			PublicKeySetting = CPublicKeySettings_RSA(pRSASize->f_Integer());
 		else
-			PublicKeySetting = fsp_EllipticCurveTypeToKeySettings(fsp_EllipticCurveTypeFromStr(_Params["EllipticCurveType"].f_String()));
+			PublicKeySetting = fg_PublicKeySettingFromString(_Params["EllipticCurveType"].f_String());
 
 		CStr Name = _Params["Name"].f_String();
 

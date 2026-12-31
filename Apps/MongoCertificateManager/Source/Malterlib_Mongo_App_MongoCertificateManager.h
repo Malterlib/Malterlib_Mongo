@@ -111,12 +111,6 @@ namespace NMib::NMongo::NMongoCertificateManager
 		TCFuture<uint32> fp_CommandLine_UserResync(CEJsonSorted const _Params, NStorage::TCSharedPointer<CCommandLineControl> _pCommandLine);
 		TCFuture<uint32> fp_CommandLine_UserReissue(CEJsonSorted const _Params, NStorage::TCSharedPointer<CCommandLineControl> _pCommandLine);
 
-		static EPublicKeyType fsp_EllipticCurveTypeFromStr(CStr const &_String);
-		static CStr fsp_EllipticCurveTypeToStr(EPublicKeyType _Type);
-		static CPublicKeySetting fsp_PublicKeySettingFromStr(CStr const &_String);
-		static CStr fsp_PublicKeySettingToStr(CPublicKeySetting const &_PublicKeySetting);
-		static CPublicKeySetting fsp_EllipticCurveTypeToKeySettings(EPublicKeyType _Type);
-
 		TCFuture<void> fp_SecretsManagerAddedWithRetry(TCDistributedActor<CSecretsManager> _SecretsManager, CTrustedActorInfo _Info);
 
 		TCFuture<void> fp_SecretsManagerAdded(TCDistributedActor<CSecretsManager> _SecretsManager, CTrustedActorInfo _Info);

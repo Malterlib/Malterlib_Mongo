@@ -159,7 +159,7 @@ namespace NMib::NMongo::NMongoCertificateManager
 
 			try
 			{
-				PublicKeySetting = fsp_PublicKeySettingFromStr(pKeyType->f_String());
+				PublicKeySetting = fg_PublicKeySettingFromString(pKeyType->f_String());
 			}
 			catch (CException const &)
 			{

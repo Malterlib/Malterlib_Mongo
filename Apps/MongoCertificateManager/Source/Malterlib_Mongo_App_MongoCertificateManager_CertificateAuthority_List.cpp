@@ -96,7 +96,7 @@ namespace NMib::NMongo::NMongoCertificateManager
 			TableRenderer.f_AddRow
 				(
 					Name
-					, fsp_PublicKeySettingToStr(Authority.m_PublicKeySetting)
+					, fg_PublicKeySettingToString(Authority.m_PublicKeySetting)
 					, "{}"_f << Authority.m_Serial
 					, CStr::fs_Join(SecretManagers, "\n")
 					, CStr::fs_Join(MissingSecretManagers, "\n")

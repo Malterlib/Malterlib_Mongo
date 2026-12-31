@@ -95,67 +95,6 @@ namespace NMib::NMongo::NMongoCertificateManager
 
 		co_return {};
 	}
-
-	EPublicKeyType CMongoCertificateManagerActor::fsp_EllipticCurveTypeFromStr(CStr const &_String)
-	{
-		if (_String == "secp256r1")
-			return EPublicKeyType::mc_EC_Secp256r1;
-		else if (_String == "secp384r1")
-			return EPublicKeyType::mc_EC_Secp384r1;
-		else if (_String == "secp521r1")
-			return EPublicKeyType::mc_EC_Secp521r1;
-		else if (_String == "X25519")
-			return EPublicKeyType::mc_EC_X25519;
-		else
-			DMibError("Unknown elliptic key type: {}"_f << _String);
-	}
-
-	CPublicKeySetting CMongoCertificateManagerActor::fsp_PublicKeySettingFromStr(CStr const &_String)
-	{
-		if (_String.f_StartsWith("RSA-"))
-			return _String.f_RemovePrefix("RSA-").f_ToInt(uint32(4096));
-		else
-			return fsp_EllipticCurveTypeToKeySettings(fsp_EllipticCurveTypeFromStr(_String));
-	}
-
-	CStr CMongoCertificateManagerActor::fsp_PublicKeySettingToStr(CPublicKeySetting const &_PublicKeySetting)
-	{
-		switch (_PublicKeySetting.f_GetTypeID())
-		{
-		case EPublicKeyType::mc_RSA: return "RSA-{}"_f << _PublicKeySetting.f_Get<EPublicKeyType::mc_RSA>().m_KeyLength;
-		case EPublicKeyType::mc_EC_Secp256r1: return "secp256r1";
-		case EPublicKeyType::mc_EC_Secp384r1: return "secp384r1";
-		case EPublicKeyType::mc_EC_Secp521r1: return "secp521r1";
-		case EPublicKeyType::mc_EC_X25519: return "X25519";
-		}
-		return "Unknown";
-	}
-
-	CStr CMongoCertificateManagerActor::fsp_EllipticCurveTypeToStr(EPublicKeyType _Type)
-	{
-		switch (_Type)
-		{
-		case EPublicKeyType::mc_EC_Secp256r1: return "secp256r1";
-		case EPublicKeyType::mc_EC_Secp384r1: return "secp384r1";
-		case EPublicKeyType::mc_EC_Secp521r1: return "secp521r1";
-		case EPublicKeyType::mc_EC_X25519: return "X25519";
-		default: break;
-		}
-		return "Unknown";
-	}
-
-	CPublicKeySetting CMongoCertificateManagerActor::fsp_EllipticCurveTypeToKeySettings(EPublicKeyType _Type)
-	{
-		switch (_Type)
-		{
-		case EPublicKeyType::mc_EC_Secp256r1: return CPublicKeySettings_EC_Secp256r1{};
-		case EPublicKeyType::mc_EC_Secp384r1: return CPublicKeySettings_EC_Secp384r1{};
-		case EPublicKeyType::mc_EC_Secp521r1: return CPublicKeySettings_EC_Secp521r1{};
-		case EPublicKeyType::mc_EC_X25519: return CPublicKeySettings_EC_X25519{};
-		default: break;
-		}
-		return CPublicKeySettings_EC_Secp521r1{};
-	}
 }
 
 namespace NMib::NMongo
